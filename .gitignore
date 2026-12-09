@@ -1,0 +1,28 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Temporary & OS files
+*.tmp
+*.temp
+*.log
+*.bak
+temp/
+tmp/
+.DS_Store
+Thumbs.db
