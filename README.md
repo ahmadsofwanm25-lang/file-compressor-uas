@@ -1,6 +1,20 @@
 # Aplikasi Kompresi & Dekompresi File Berbasis Web (Python + Streamlit)
 
-Aplikasi web lokal untuk kompresi dan dekompresi berbagai jenis file secara interaktif, cepat, dan aman di memori menggunakan **Python** dan **Streamlit**. Proyek ini dirancang untuk memenuhi kebutuhan tugas **Ujian Akhir Semester (UAS)** dengan kelengkapan modul inti, pengujian otomatis (`pytest`), serta dokumentasi teknis algoritma dan pengujian.
+Aplikasi web untuk kompresi dan dekompresi berbagai jenis file secara interaktif, cepat, dan aman di memori menggunakan **Python** dan **Streamlit**. Proyek ini dirancang untuk memenuhi kebutuhan tugas **Ujian Akhir Semester (UAS)** dengan kelengkapan modul inti, pengujian otomatis (`pytest`), serta dokumentasi teknis algoritma dan pengujian.
+
+---
+
+## Tautan Proyek & Aplikasi Web
+
+| Komponen | Tautan |
+| :--- | :--- |
+| **Aplikasi Web Online (Streamlit Cloud)** | `<Tambahkan URL .streamlit.app setelah deploy di https://share.streamlit.io>` |
+| **Aplikasi Web Lokal** | `http://localhost:8501` *(setelah menjalankan `streamlit run src/app.py`)* |
+| **Repository GitHub** | https://github.com/ahmadsofwanm25-lang/file-compressor-uas |
+| **Dokumentasi Algoritma** | [docs/ALGORITMA.md](https://github.com/ahmadsofwanm25-lang/file-compressor-uas/blob/main/docs/ALGORITMA.md) |
+| **Laporan Pengujian** | [docs/TESTING.md](https://github.com/ahmadsofwanm25-lang/file-compressor-uas/blob/main/docs/TESTING.md) |
+
+> **Catatan Deploy Link Web:** Untuk mengaktifkan tautan aplikasi web online, login ke [share.streamlit.io](https://share.streamlit.io) dengan akun GitHub, pilih repository `ahmadsofwanm25-lang/file-compressor-uas`, branch `main`, main file path `src/app.py`, lalu tempel URL `.streamlit.app` yang dihasilkan ke baris pertama tabel di atas.
 
 ---
 
@@ -54,6 +68,8 @@ flowchart TD
 ```text
 file-compressor-uas/
 ├── .gitignore                 # Daftar file/folder yang diabaikan Git
+├── .streamlit/
+│   └── config.toml            # Konfigurasi tema bersih (light mode) Streamlit
 ├── README.md                  # Dokumentasi utama proyek
 ├── requirements.txt           # Daftar dependensi Python
 ├── docs/
