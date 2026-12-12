@@ -13,6 +13,7 @@ Aplikasi web untuk kompresi dan dekompresi berbagai jenis file secara interaktif
 | **Repository GitHub** | https://github.com/ahmadsofwanm25-lang/file-compressor-uas |
 | **Dokumentasi Algoritma** | [docs/ALGORITMA.md](https://github.com/ahmadsofwanm25-lang/file-compressor-uas/blob/main/docs/ALGORITMA.md) |
 | **Laporan Pengujian** | [docs/TESTING.md](https://github.com/ahmadsofwanm25-lang/file-compressor-uas/blob/main/docs/TESTING.md) |
+| **Dokumentasi Lengkap (PDF)** | [docs/DOKUMENTASI_FILE_COMPRESSOR.pdf](https://github.com/ahmadsofwanm25-lang/file-compressor-uas/blob/main/docs/DOKUMENTASI_FILE_COMPRESSOR.pdf) |
 
 > **Catatan Deploy Link Web:** Untuk mengaktifkan tautan aplikasi web online, login ke [share.streamlit.io](https://share.streamlit.io) dengan akun GitHub, pilih repository `ahmadsofwanm25-lang/file-compressor-uas`, branch `main`, main file path `src/app.py`, lalu tempel URL `.streamlit.app` yang dihasilkan ke baris pertama tabel di atas.
 
@@ -73,8 +74,10 @@ file-compressor-uas/
 ├── README.md                  # Dokumentasi utama proyek
 ├── requirements.txt           # Daftar dependensi Python
 ├── docs/
-│   ├── ALGORITMA.md           # Penjelasan teknis Deflate/LZ77, Lossy/Lossless, dan rumus rasio
-│   └── TESTING.md             # Laporan pengujian black-box dan hasil eksekusi pytest
+│   ├── ALGORITMA.md                      # Penjelasan teknis Deflate/LZ77, Lossy/Lossless, dan rumus rasio
+│   ├── TESTING.md                        # Laporan pengujian black-box dan hasil eksekusi pytest
+│   ├── DOKUMENTASI.html                  # Sumber HTML dokumentasi lengkap
+│   └── DOKUMENTASI_FILE_COMPRESSOR.pdf   # Dokumen PDF siap kumpul (berisi link GitHub)
 ├── src/
 │   ├── __init__.py
 │   ├── app.py                 # Antarmuka web Streamlit

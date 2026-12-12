@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dokumentasi Project File Compressor</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 18mm 18mm;
+    @bottom-left {
+      content: "Dokumentasi Project File Compressor";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+    }
+    @bottom-right {
+      content: "Page " counter(page);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.48;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1.doc-title {
+    font-size: 21pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 18px 0 7px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #E2E8F0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 14px 0 6px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+    text-align: left;
+  }
+
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  a {
+    color: #2563EB;
+    text-decoration: underline;
+  }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    background-color: #F1F5F9;
+    color: #BE185D;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    line-height: 1.45;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin: 8px 0 12px 0;
+    white-space: pre-wrap;
+    color: #1E293B;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout-box {
+    background-color: #F8FAFC;
+    border-left: 4px solid #2563EB;
+    padding: 12px 16px;
+    margin: 10px 0 16px 0;
+    border-radius: 0 6px 6px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout-box p {
+    margin: 3px 0;
+    font-size: 9.8pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 9.2pt;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #CBD5E1;
+  }
+
+  td {
+    padding: 7px 10px;
+    border: 1px solid #CBD5E1;
+    vertical-align: top;
+  }
+
+  .arch-stack {
+    margin: 12px 0 14px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .arch-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 9px 14px;
+    text-align: center;
+  }
+
+  .arch-box .arch-title {
+    font-weight: 700;
+    font-size: 9.8pt;
+    color: #0F172A;
+  }
+
+  .arch-box .arch-desc {
+    font-size: 8.8pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .arch-arrow {
+    text-align: center;
+    font-size: 8.5pt;
+    color: #2563EB;
+    padding: 4px 0;
+  }
+
+  .badge-pass {
+    display: inline-block;
+    background-color: #DCFCE7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 8pt;
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+
+  .formula-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 8px 0 12px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .formula-line {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.3pt;
+    color: #0F172A;
+    margin: 4px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="doc-title">Dokumentasi Project File Compressor</h1>
+
+<div class="callout-box">
+  <p><strong>Project:</strong> File Compressor — Aplikasi Kompresi &amp; Dekompresi File Berbasis Web</p>
+  <p><strong>Nama:</strong> [Nama Lengkap Anda]</p>
+  <p><strong>NIM:</strong> [NIM Anda]</p>
+  <p><strong>Kelas:</strong> [Kelas Anda]</p>
+  <p><strong>Repository:</strong> <a href="https://github.com/ahmadsofwanm25-lang/file-compressor-uas">github.com/ahmadsofwanm25-lang/file-compressor-uas</a></p>
+  <p><strong>Aplikasi Web Lokal:</strong> <code>http://localhost:8501</code> <em>(atau URL Streamlit Cloud setelah deploy)</em></p>
+</div>
+
+<h2>1. Nama Project</h2>
+<p><strong>File Compressor — Aplikasi Kompresi &amp; Dekompresi File Berbasis Web</strong></p>
+<p>
+  Aplikasi ini dibangun menggunakan bahasa pemrograman <strong>Python</strong> dan framework web <strong>Streamlit</strong> untuk menyediakan sarana kompresi dan ekstraksi file berbagai format secara terpadu melalui antarmuka browser yang sederhana, tanpa memerlukan perintah <em>command line</em> oleh pengguna akhir.
+</p>
+
+<h2>2. Latar Belakang</h2>
+
+<h3>2.1 Masalah yang Ingin Diselesaikan</h3>
+<p>
+  Dalam aktivitas perkuliahan maupun pekerjaan sehari-hari, ukuran file dokumen, gambar, dan folder proyek sering kali terlalu besar sehingga menyulitkan proses pengiriman melalui email, sistem e-learning, atau penyimpanan cloud. Pengguna awam umumnya harus memasang beberapa perangkat lunak berbeda untuk mengelola arsip (ZIP/TAR.GZ), mengecilkan ukuran gambar (JPG/PNG/WEBP), dan mengompresi PDF secara terpisah. Selain itu, sebagian besar utilitas online pihak ketiga mengharuskan pengguna mengunggah file pribadi ke server eksternal sehingga menimbulkan risiko privasi data.
+</p>
+
+<h3>2.2 Solusi yang Ditawarkan</h3>
+<p>
+  <strong>File Compressor</strong> menyediakan satu antarmuka web lokal terintegrasi yang memproses seluruh operasi kompresi dan dekompresi langsung di memori komputer pengguna (<em>in-memory processing</em>). Pengguna cukup memilih atau menyeret file/folder melalui browser, mengatur parameter seperti level kompresi atau persentase kualitas, melihat statistik penghematan secara <em>real-time</em>, lalu mengunduh hasilnya.
+</p>
+
+<h3>2.3 Target Pengguna</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">Pengguna</th>
+      <th>Kebutuhan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mahasiswa / Pelajar</strong></td>
+      <td>Mengompresi folder tugas, laporan PDF, dan aset gambar agar memenuhi batas ukuran unggah portal akademik, serta mempelajari konsep algoritma kompresi data.</td>
+    </tr>
+    <tr>
+      <td><strong>Dosen / Penguji</strong></td>
+      <td>Mengevaluasi implementasi algoritma Deflate, kompresi lossy/lossless, validasi keamanan arsip, serta pengujian otomatis pada proyek UAS.</td>
+    </tr>
+    <tr>
+      <td><strong>Pengguna Umum</strong></td>
+      <td>Mengurangi ukuran file secara cepat dan aman di jaringan lokal tanpa mengirim data sensitif ke server internet pihak ketiga.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Deskripsi Project</h2>
+<p>
+  <strong>File Compressor</strong> adalah aplikasi web lokal berbasis Python dan Streamlit yang menangani kompresi arsip, ekstraksi arsip, optimasi gambar, dan kompresi dokumen PDF dalam satu aplikasi. Seluruh pemrosesan dilakukan menggunakan stream memori (<code>io.BytesIO</code>) sehingga tidak meninggalkan file sampah di disk.
+</p>
+
+<h3>Ruang Lingkup</h3>
+<p>Hal-hal yang tercakup dalam aplikasi:</p>
+<ul>
+  <li>Kompresi multi-file dan folder (mempertahankan struktur subdirektori) ke format <strong>ZIP</strong>, <strong>GZIP</strong>, dan <strong>TAR.GZ</strong> dengan level kompresi 1–9.</li>
+  <li>Ekstraksi (dekompresi) arsip <code>.zip</code>, <code>.gz</code>, <code>.tar.gz</code>, dan <code>.tgz</code> dengan deteksi format otomatis dan proteksi <em>path traversal</em>.</li>
+  <li>Kompresi gambar <strong>JPG/JPEG</strong>, <strong>PNG</strong>, dan <strong>WEBP</strong> dengan pengaturan kualitas <strong>10% – 95%</strong>, konversi lintas format, dan pratinjau visual <em>Before vs After</em>.</li>
+  <li>Kompresi dokumen <strong>PDF</strong> melalui kompresi <em>content stream</em>, deduplikasi objek, dan optimasi gambar tertanam.</li>
+  <li>Perhitungan statistik <em>real-time</em> (ukuran awal, ukuran akhir, selisih byte, persentase penghematan, rasio kompresi) dan pencatatan riwayat sesi.</li>
+</ul>
+<p>Hal-hal yang berada di luar cakupan:</p>
+<ul>
+  <li>Enkripsi arsip berbasis password atau kompresi format berpemilik seperti RAR dan 7z.</li>
+  <li>Penyimpanan riwayat permanen ke database eksternal setelah sesi browser ditutup.</li>
+</ul>
+
+<h2>4. Tujuan Project</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 32%;">Tujuan</th>
+      <th>Penjelasan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Implementasi Algoritma Kompresi</strong></td>
+      <td>Menerapkan kompresi lossless berbasis Deflate (LZ77 + Huffman) pada arsip serta kombinasi lossy/lossless pada media gambar dan PDF.</td>
+    </tr>
+    <tr>
+      <td><strong>Antarmuka Web Sederhana</strong></td>
+      <td>Menyediakan GUI berbasis web yang bersih, familiar, dan responsif dengan dukungan drag-and-drop file maupun folder.</td>
+    </tr>
+    <tr>
+      <td><strong>Keamanan Ekstraksi Data</strong></td>
+      <td>Mencegah kerentanan <em>Zip Slip / Tar Slip</em> dengan memvalidasi seluruh path anggota arsip sebelum ekstraksi.</td>
+    </tr>
+    <tr>
+      <td><strong>Evaluasi Metrik Kompresi</strong></td>
+      <td>Menghitung dan menampilkan efisiensi kompresi secara objektif menggunakan persentase penghematan dan rasio kompresi.</td>
+    </tr>
+    <tr>
+      <td><strong>Verifikasi Otomatis</strong></td>
+      <td>Memastikan keandalan seluruh fungsi inti melalui rangkaian unit test otomatis menggunakan framework <code>pytest</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. Teknologi yang Digunakan</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Teknologi</th>
+      <th style="width: 28%;">Peran</th>
+      <th>Penerapan pada Project</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Python 3.14.8</strong></td>
+      <td>Bahasa pemrograman utama</td>
+      <td>Menuliskan logika kompresi, dekompresi, validasi keamanan, kalkulasi statistik, dan antarmuka aplikasi.</td>
+    </tr>
+    <tr>
+      <td><strong>Streamlit 1.68.0</strong></td>
+      <td>Framework antarmuka web</td>
+      <td>Membangun halaman web interaktif, manajemen <em>session state</em>, upload drag-and-drop, dan tombol unduh.</td>
+    </tr>
+    <tr>
+      <td><strong>Pillow 13.0.0</strong></td>
+      <td>Pemrosesan gambar</td>
+      <td>Mengompresi, mengonversi format, membaca orientasi EXIF, dan menguantisasi warna gambar JPG, PNG, dan WEBP.</td>
+    </tr>
+    <tr>
+      <td><strong>pypdf 7.3.1</strong></td>
+      <td>Pemrosesan dokumen PDF</td>
+      <td>Melakukan kompresi <em>content stream</em> (<code>FlateDecode</code>), deduplikasi objek, dan penggantian gambar tertanam.</td>
+    </tr>
+    <tr>
+      <td><strong>zipfile, gzip, tarfile</strong></td>
+      <td>Modul standar arsip Python</td>
+      <td>Menangani pengarsipan dan ekstraksi format ZIP, GZIP (RFC 1952), serta TAR.GZ secara <em>in-memory</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>pytest 9.2.0</strong></td>
+      <td>Framework unit testing</td>
+      <td>Menguji seluruh fungsi kompresi, ekstraksi, validasi batas parameter, dan penanganan error input rusak.</td>
+    </tr>
+    <tr>
+      <td><strong>Git &amp; GitHub</strong></td>
+      <td>Version control &amp; repository</td>
+      <td>Menyimpan kode sumber, riwayat commit, serta seluruh dokumentasi proyek secara terstruktur.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Arsitektur Sistem</h2>
+<p>
+  Aplikasi dirancang dengan pemisahan yang tegas antara lapisan presentasi (<code>src/app.py</code>) dan lapisan logika bisnis/kompresi (<code>src/compressor.py</code>). Antarmuka web tidak melakukan manipulasi biner secara langsung; seluruh unggahan file dikirim ke fungsi di modul <code>compressor.py</code> dalam bentuk byte memori, diproses sesuai format, lalu dikembalikan sebagai objek terstruktur (<code>CompressionResult</code> atau <code>ExtractionResult</code>) beserta statistiknya.
+</p>
+
+<div class="arch-stack">
+  <div class="arch-box">
+    <div class="arch-title">Pengguna (Browser Web)</div>
+    <div class="arch-desc">Upload drag-and-drop file/folder, pengaturan parameter, pratinjau hasil, dan unduhan</div>
+  </div>
+  <div class="arch-arrow">&#8595; interaksi UI &nbsp;&nbsp;&nbsp; &#8593; tampilan statistik &amp; file hasil</div>
+  <div class="arch-box">
+    <div class="arch-title">Antarmuka Web &amp; Session State (<code>src/app.py</code>)</div>
+    <div class="arch-desc">Streamlit UI (Kompresi Arsip, Ekstrak Arsip, Kompresi Gambar, Kompresi PDF, Riwayat Sesi)</div>
+  </div>
+  <div class="arch-arrow">&#8595; memanggil fungsi kompresi/ekstraksi &nbsp;&nbsp;&nbsp; &#8593; CompressionResult / ExtractionResult</div>
+  <div class="arch-box">
+    <div class="arch-title">Lapisan Logika Inti (<code>src/compressor.py</code>)</div>
+    <div class="arch-desc">Validasi path aman, pemrosesan stream <code>BytesIO</code>, dan kalkulasi metrik kompresi</div>
+  </div>
+  <div class="arch-arrow">&#8595; delegasi pemrosesan format &nbsp;&nbsp;&nbsp; &#8593; byte terkompresi / terekstrak</div>
+  <div class="arch-box">
+    <div class="arch-title">Engine Format &amp; Library</div>
+    <div class="arch-desc"><code>zipfile</code> · <code>gzip</code> · <code>tarfile</code> · <code>Pillow</code> · <code>pypdf</code></div>
+  </div>
+</div>
+
+<h2>7. Struktur Project</h2>
+<pre>file-compressor-uas/
+├── .gitignore                        # Daftar file/folder yang diabaikan Git (venv, cache)
+├── .streamlit/
+│   └── config.toml                   # Konfigurasi tema terang sederhana Streamlit
+├── README.md                         # Dokumentasi ringkas dan tautan proyek
+├── requirements.txt                  # Daftar dependensi Python
+├── docs/
+│   ├── ALGORITMA.md                  # Penjelasan teknis Deflate/LZ77, gambar, PDF, dan rumus
+│   ├── TESTING.md                    # Laporan pengujian black-box dan hasil pytest
+│   ├── DOKUMENTASI.html              # Sumber HTML dokumentasi lengkap
+│   └── DOKUMENTASI_FILE_COMPRESSOR.pdf # Dokumen laporan PDF siap kumpul
+├── src/
+│   ├── __init__.py
+│   ├── app.py                        # Antarmuka web Streamlit
+│   └── compressor.py                 # Modul logika kompresi, ekstraksi, dan statistik
+└── tests/
+    ├── __init__.py
+    └── test_compressor.py            # Suite unit test pytest (20 kasus uji)</pre>
+
+<h3>Peran Setiap Komponen</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%;">File / Folder</th>
+      <th>Peran</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>src/app.py</code></td>
+      <td>Menjalankan antarmuka web Streamlit, mengelola tab fitur, <em>session state</em> riwayat, dan tombol unduhan.</td>
+    </tr>
+    <tr>
+      <td><code>src/compressor.py</code></td>
+      <td>Menyediakan fungsi kompresi/dekompresi ZIP, GZIP, TAR.GZ, optimasi gambar JPG/PNG/WEBP, kompresi PDF, dan kalkulasi rasio.</td>
+    </tr>
+    <tr>
+      <td><code>tests/test_compressor.py</code></td>
+      <td>Menguji kebenaran <em>roundtrip</em> kompresi-dekompresi, proteksi path traversal, validasi kualitas, dan error handling.</td>
+    </tr>
+    <tr>
+      <td><code>.streamlit/config.toml</code></td>
+      <td>Mengatur palet warna terang netral dan menonaktifkan telemetri browser bawaan.</td>
+    </tr>
+    <tr>
+      <td><code>requirements.txt</code></td>
+      <td>Mendefinisikan dependensi proyek (<code>streamlit</code>, <code>Pillow</code>, <code>pypdf</code>, <code>pytest</code>).</td>
+    </tr>
+    <tr>
+      <td><code>docs/ALGORITMA.md</code> &amp; <code>docs/TESTING.md</code></td>
+      <td>Dokumentasi mendalam mengenai algoritma kompresi dan laporan hasil pengujian.</td>
+    </tr>
+    <tr>
+      <td><code>.gitignore</code></td>
+      <td>Mencegah folder <code>venv/</code>, <code>__pycache__/</code>, dan <code>.pytest_cache/</code> ikut ter-upload ke GitHub.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>8. Fitur Aplikasi</h2>
+
+<h3>8.1 Kompresi &amp; Ekstraksi Arsip</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">Fitur</th>
+      <th>Penjelasan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Upload Multi-File &amp; Folder</strong></td>
+      <td>Mendukung pemilihan banyak file melalui drag-and-drop maupun unggah satu folder dengan struktur path relatif tetap terjaga.</td>
+    </tr>
+    <tr>
+      <td><strong>Kompresi ZIP / TAR.GZ / GZIP</strong></td>
+      <td>Mengompresi file menggunakan algoritma Deflate dengan pilihan level kompresi <code>1</code> (tercepat) hingga <code>9</code> (maksimal).</td>
+    </tr>
+    <tr>
+      <td><strong>Ekstraksi Otomatis</strong></td>
+      <td>Mendeteksi format arsip dari ekstensi (<code>.zip</code>, <code>.gz</code>, <code>.tar.gz</code>, <code>.tgz</code>) dan mengembalikan nama file asli pada header GZIP (<code>FNAME</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Proteksi Zip/Tar Slip</strong></td>
+      <td>Menolak anggota arsip yang mengandung path absolut, huruf drive, atau segmen <code>..</code> untuk mencegah serangan <em>path traversal</em>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>8.2 Kompresi Gambar, PDF, dan Statistik Sesi</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">Fitur</th>
+      <th>Penjelasan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Kompresi Gambar (10%–95%)</strong></td>
+      <td>Mengatur tingkat kualitas gambar <strong>JPEG</strong>, <strong>PNG</strong>, dan <strong>WEBP</strong> secara individual maupun batch, lengkap dengan pratinjau perbandingan visual.</td>
+    </tr>
+    <tr>
+      <td><strong>Kompresi Dokumen PDF</strong></td>
+      <td>Mengompresi <em>content stream</em> halaman PDF, menghapus objek duplikat/orphan, dan mengoptimalkan gambar internal bila dipilih.</td>
+    </tr>
+    <tr>
+      <td><strong>Statistik Real-Time</strong></td>
+      <td>Menampilkan Ukuran Awal, Ukuran Akhir, Penghematan (byte &amp; persen), serta Rasio Kompresi tepat setelah proses selesai.</td>
+    </tr>
+    <tr>
+      <td><strong>Riwayat Sesi &amp; Unduh Batch</strong></td>
+      <td>Mencatat seluruh aktivitas dalam satu sesi di tab Riwayat dan menyediakan tombol unduh satuan maupun bundel <code>.zip</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>9. Algoritma &amp; Konsep yang Digunakan</h2>
+
+<h3>9.1 Algoritma Deflate (LZ77 + Huffman Coding)</h3>
+<p>
+  Format <strong>ZIP</strong>, <strong>GZIP</strong>, <strong>TAR.GZ</strong>, serta stream pada <strong>PNG</strong> dan <strong>PDF (<code>FlateDecode</code>)</strong> menggunakan algoritma <strong>Deflate</strong> (RFC 1951). Deflate adalah metode kompresi <em>lossless</em> dua tahap:
+</p>
+<ol>
+  <li><strong>LZ77 (Sliding Window Compression):</strong> Mencari string berulang pada <em>search buffer</em> (hingga 32 KB ke belakang) dan menggantinya dengan pasangan referensi <code>(distance, length)</code> sehingga data berulang tidak perlu disimpan ulang.</li>
+  <li><strong>Huffman Coding (Entropy Coding):</strong> Mengodekan simbol literal dan referensi panjang/jarak ke kode biner panjang variabel—simbol yang paling sering muncul memperoleh bit terpendek.</li>
+</ol>
+<pre>Input  : "KOMPRESI_DATA_KOMPRESI"
+Proses : "KOMPRESI_DATA_" -&gt; literal
+         "KOMPRESI"       -&gt; cocok di belakang (distance=14, length=8) -&gt; &lt;14, 8&gt;
+Output : "KOMPRESI_DATA_&lt;14,8&gt;" -&gt; dikodekan lagi dengan pohon Huffman</pre>
+
+<h3>9.2 Perbedaan Kontainer ZIP, GZIP, dan TAR.GZ</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Aspek</th>
+      <th style="width: 26%;">ZIP</th>
+      <th style="width: 24%;">GZIP (<code>.gz</code>)</th>
+      <th>TAR.GZ (<code>.tar.gz</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Algoritma</strong></td>
+      <td>Deflate per file</td>
+      <td>Deflate (RFC 1952)</td>
+      <td>TAR + GZIP (Deflate)</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-file / Folder</strong></td>
+      <td>Ya (dikompresi terpisah)</td>
+      <td>Tidak (hanya 1 file)</td>
+      <td>Ya (digabung TAR lalu dikompresi)</td>
+    </tr>
+    <tr>
+      <td><strong>Efisiensi File Sejenis</strong></td>
+      <td>Sedang</td>
+      <td>—</td>
+      <td>Tinggi (<em>solid stream</em> lintas file)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>9.3 Kompresi Gambar: Lossy vs Lossless</h3>
+<ul>
+  <li><strong>JPEG (Lossy, 10%–95%):</strong> Mengonversi RGB ke ruang warna <code>YCbCr</code>, melakukan <em>Discrete Cosine Transform (DCT)</em> pada blok 8&times;8 piksel, dan membuang detail frekuensi tinggi melalui tabel kuantisasi sesuai nilai <code>quality</code>. Gambar ber-alpha diratakan ke latar putih.</li>
+  <li><strong>WEBP (Lossy, 10%–95%):</strong> Menggunakan prediksi blok VP8 dan pengodean entropi yang lebih efisien daripada JPEG sekaligus mempertahankan transparansi (<code>RGBA</code>).</li>
+  <li><strong>PNG (Lossless &amp; Adaptive Quantization):</strong> Menerapkan filter baris piksel sebelum Deflate. Pada kualitas &ge; 85%, aplikasi menjaga mode <em>lossless</em> penuh (<code>optimize=True, compress_level=9</code>). Pada kualitas &lt; 85%, dilakukan kuantisasi palet warna adaptif (16–256 warna) sebelum Deflate untuk penghematan ukuran yang lebih besar.</li>
+</ul>
+
+<h3>9.4 Rumus Matematis Evaluasi Kompresi</h3>
+<div class="formula-box">
+  <div class="formula-line">Saved Bytes         = S_awal - S_akhir</div>
+  <div class="formula-line">Space Savings (%)   = ((S_awal - S_akhir) / S_awal) &times; 100%</div>
+  <div class="formula-line">Compression Ratio   = S_awal / S_akhir</div>
+</div>
+<p>
+  <strong>Contoh perhitungan:</strong> Sebuah file berukuran <code>1.000 byte</code> dikompresi menjadi <code>400 byte</code> menghasilkan <code>Saved Bytes = 600 byte</code>, <code>Space Savings = 60,00%</code>, dan <code>Compression Ratio = 2,50x</code>.
+</p>
+
+<h2>10. Pengujian</h2>
+<p>
+  Pengujian unit dijalankan dari direktori utama proyek menggunakan <code>pytest</code> pada lingkungan virtual Python 3.14.8:
+</p>
+<pre>.\venv\Scripts\python.exe -m pytest -v</pre>
+<p>
+  Hasil eksekusi aktual: <span class="badge-pass">20 passed in 0.86s</span>
+</p>
+
+<h3>Cakupan Pengujian Unit (<code>tests/test_compressor.py</code>)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%;">Kelas Uji</th>
+      <th style="width: 14%;">Jumlah Uji</th>
+      <th>Cakupan Pengujian</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>TestStatsAndHelpers</code></td>
+      <td>5 test</td>
+      <td>Kalkulasi metrik normal, input ukuran nol, validasi ukuran negatif, <code>format_size</code>, dan deteksi format arsip.</td>
+    </tr>
+    <tr>
+      <td><code>TestArchiveCompression</code></td>
+      <td>7 test</td>
+      <td>Roundtrip ZIP (multi-file/folder), GZIP (preservasi <code>FNAME</code>), TAR.GZ, penolakan multi-file GZIP, proteksi Zip Slip, dan input korup.</td>
+    </tr>
+    <tr>
+      <td><code>TestImageCompression</code></td>
+      <td>6 test</td>
+      <td>Kompresi valid JPEG/PNG/WEBP, pengaruh kualitas (15% vs 95%) terhadap ukuran, validasi batas 10%–95%, dan file gambar rusak.</td>
+    </tr>
+    <tr>
+      <td><code>TestPdfCompression</code></td>
+      <td>2 test</td>
+      <td>Kompresi dokumen PDF berisi stream &amp; gambar serta penanganan input PDF tidak valid.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Ringkasan Pengujian Black-Box &amp; Server</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 12%;">ID Uji</th>
+      <th style="width: 30%;">Skenario</th>
+      <th>Hasil Pengamatan</th>
+      <th style="width: 12%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>BB-01</strong></td>
+      <td>Kompresi arsip ZIP, GZIP, TAR.GZ</td>
+      <td>Arsip valid terbentuk, struktur folder terjaga, metrik penghematan tampil, dan GZIP multi-file ditolak dengan pesan jelas.</td>
+      <td>Lulus</td>
+    </tr>
+    <tr>
+      <td><strong>BB-02</strong></td>
+      <td>Ekstraksi &amp; keamanan Zip Slip</td>
+      <td>Isi arsip diekstrak utuh dan entri berbahaya (<code>../../evil.txt</code>) diblokir dengan <code>ValueError</code>.</td>
+      <td>Lulus</td>
+    </tr>
+    <tr>
+      <td><strong>BB-03</strong></td>
+      <td>Kompresi gambar &amp; PDF</td>
+      <td>Gambar JPG/PNG/WEBP (10%–95%) dan PDF terkompresi valid tanpa error serta dapat diunduh.</td>
+      <td>Lulus</td>
+    </tr>
+    <tr>
+      <td><strong>BB-04</strong></td>
+      <td>Server lokal Streamlit</td>
+      <td>Endpoint <code>/_stcore/health</code> merespons <code>ok</code> dan halaman utama <code>/</code> merespons HTTP <code>200</code> di port <code>8501</code>.</td>
+      <td>Lulus</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>11. Alur Penggunaan dan Demo</h2>
+<ol>
+  <li><strong>Jalankan server lokal</strong> melalui terminal (atau buka URL deploy Streamlit Cloud jika sudah dipublikasikan).</li>
+  <li><strong>Buka browser</strong> pada alamat <code>http://localhost:8501</code>.</li>
+  <li><strong>Kompresi Arsip:</strong> Pilih mode <em>Pilih File</em> atau <em>Pilih Folder</em>, seret file ke area unggah, pilih format (<code>ZIP</code>, <code>TAR.GZ</code>, atau <code>GZIP</code>) dan level kompresi, lalu klik <strong>Kompresi Arsip</strong> dan unduh hasilnya.</li>
+  <li><strong>Ekstrak Arsip:</strong> Buka tab <em>Ekstrak Arsip</em>, unggah file arsip, klik <strong>Ekstrak Arsip</strong>, lalu unduh file satuan atau seluruhnya sebagai <code>.zip</code>.</li>
+  <li><strong>Kompresi Gambar &amp; PDF:</strong> Buka tab <em>Kompresi Gambar</em> atau <em>Kompresi PDF</em>, atur kualitas (<code>10%–95%</code>), jalankan proses, tinjau statistik dan perbandingan visual, lalu unduh hasilnya.</li>
+  <li><strong>Pantau Riwayat:</strong> Buka tab <em>Riwayat</em> untuk melihat rekap seluruh operasi selama sesi berjalan.</li>
+</ol>
+
+<h2>12. Cara Menjalankan</h2>
+
+<h3>12.1 Prasyarat</h3>
+<ul>
+  <li>Python 3.10 atau lebih baru (diuji pada Python 3.14.8)</li>
+  <li><code>pip</code> dan Git</li>
+</ul>
+
+<h3>12.2 Instalasi</h3>
+<pre>git clone https://github.com/ahmadsofwanm25-lang/file-compressor-uas.git
+cd file-compressor-uas
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt</pre>
+
+<h3>12.3 Menjalankan Aplikasi &amp; Unit Test</h3>
+<pre># Menjalankan aplikasi web lokal (akses di http://localhost:8501)
+streamlit run src/app.py
+
+# Menjalankan seluruh unit test
+pytest -v</pre>
+
+<h2>13. Keamanan dan Data Runtime</h2>
+<p>
+  Seluruh pemrosesan file pengguna dilakukan secara sementara di memori (<code>BytesIO</code>) dan tidak disimpan ke direktori server lokal maupun di-upload ke repository publik. Validasi keamanan <code>_is_safe_member_name()</code> memastikan ekstraksi arsip tidak dapat melakukan penulisan path ke luar direktori tujuan (<em>Zip/Tar Slip</em>). Selain itu, berkas environment dan cache diabaikan melalui <code>.gitignore</code>:
+</p>
+<pre>venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+*.tmp</pre>
+
+<h2>14. Batasan dan Pengembangan Lanjutan</h2>
+<h3>14.1 Batasan</h3>
+<ul>
+  <li><strong>Kapasitas Memori:</strong> Karena pemrosesan dilakukan di memori agar cepat dan bersih, file berukuran sangat besar (ratusan MB hingga GB) bergantung pada kapasitas RAM perangkat.</li>
+  <li><strong>File Sudah Terkompresi:</strong> File seperti video MP4 atau arsip ZIP yang sudah terkompresi tidak akan mengecil secara signifikan saat dikompresi ulang dengan Deflate.</li>
+  <li><strong>PDF Terenkripsi:</strong> Dokumen PDF yang dikunci dengan password pengguna tidak dapat diproses tanpa dekripsi.</li>
+</ul>
+
+<h3>14.2 Arah Pengembangan Lanjutan</h3>
+<ul>
+  <li>Menambahkan dukungan kompresi arsip terenkripsi (AES-256) atau format modern seperti Zstandard (<code>.zst</code>).</li>
+  <li>Menambahkan dukungan pemrosesan streaming berbasis chunk untuk file berukuran multi-gigabyte.</li>
+  <li>Menambahkan integrasi CI/CD GitHub Actions untuk menjalankan <code>pytest</code> secara otomatis pada setiap push.</li>
+</ul>
+
+<h2>15. Glosarium</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 26%;">Istilah</th>
+      <th>Arti</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Deflate</strong></td>
+      <td>Algoritma kompresi lossless (RFC 1951) yang menggabungkan LZ77 dan Huffman Coding.</td>
+    </tr>
+    <tr>
+      <td><strong>LZ77</strong></td>
+      <td>Algoritma kompresi berbasis <em>sliding window</em> yang mengganti pola berulang dengan referensi posisi dan panjang.</td>
+    </tr>
+    <tr>
+      <td><strong>Huffman Coding</strong></td>
+      <td>Metode pengodean entropi yang memberi kode biner pendek kepada simbol dengan frekuensi tinggi.</td>
+    </tr>
+    <tr>
+      <td><strong>Lossless vs Lossy</strong></td>
+      <td>Lossless mempertahankan data asli 100% identik; lossy membuang detail minor untuk ukuran file jauh lebih kecil.</td>
+    </tr>
+    <tr>
+      <td><strong>Compression Ratio</strong></td>
+      <td>Perbandingan antara ukuran file awal dan ukuran file hasil kompresi (<code>S_awal / S_akhir</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Space Savings</strong></td>
+      <td>Persentase pengurangan ukuran file setelah kompresi terhadap ukuran awal.</td>
+    </tr>
+    <tr>
+      <td><strong>Zip / Tar Slip</strong></td>
+      <td>Celah keamanan ketika entri arsip mengandung path berbahaya seperti <code>../</code> untuk menimpa file sistem.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>16. Kesimpulan</h2>
+<p>
+  <strong>File Compressor</strong> berhasil mengintegrasikan fungsi kompresi dan ekstraksi arsip (<code>ZIP</code>, <code>GZIP</code>, <code>TAR.GZ</code>), optimasi gambar (<code>JPG</code>, <code>PNG</code>, <code>WEBP</code>), serta kompresi dokumen <code>PDF</code> ke dalam satu aplikasi web berbasis Python dan Streamlit yang sederhana. Seluruh 20 unit test pada <code>pytest</code> lulus tanpa error dan server web berjalan normal pada pengujian lokal, sehingga proyek ini siap digunakan sebagai demonstrasi dan pengumpulan tugas UAS.
+</p>
+
+<h3>Lisensi</h3>
+<p>Educational project untuk pembelajaran kompresi data, pengujian perangkat lunak, dan pengembangan aplikasi web.</p>
+
+</body>
+</html>
